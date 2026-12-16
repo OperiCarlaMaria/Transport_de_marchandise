@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transport de marchandise</title>
+<link rel="icon" href="assets/forus-icon.jpg">
+<style>
+:root{--navy:#14283f;--blue:#2457c5;--blue2:#eaf0ff;--green:#18856b;--greenbg:#e5f6f0;--orange:#a95b13;--orangebg:#fff1df;--red:#b42332;--redbg:#ffeaec;--ink:#1e293b;--muted:#68768a;--line:#e4e9f0;--bg:#f5f7fb;--white:#fff;--shadow:0 8px 28px rgba(23,42,69,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:650;transition:.15s}button:hover{filter:brightness(.97);transform:translateY(-1px)}.primary{background:var(--blue);color:white}.secondary{background:white;border:1px solid var(--line);color:var(--ink)}.soft{background:var(--blue2);color:var(--blue)}.danger{background:var(--redbg);color:var(--red)}.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--navy);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.logo{width:38px;height:38px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:18px}.brand strong{font-size:17px;letter-spacing:.4px}.brand small{display:block;color:#b9c7d8;font-size:13px;margin-top:1px}.nav-title{color:#9fb0c4;font-size:13px;font-weight:800;letter-spacing:1.5px;padding:0 12px;margin-bottom:6px}.nav{display:grid;gap:5px}.nav button{background:transparent;color:#dce5f1;text-align:left;display:flex;gap:12px;align-items:center;font-weight:550;padding:12px}.nav button.active,.nav button:hover{background:#263e5b;color:#fff}.nav .ico{width:20px;text-align:center;font-size:17px}.side-note{margin-top:auto;border:1px solid #344b65;border-radius:12px;padding:13px;color:#c6d2e0;font-size:14px}.side-note strong{display:block;color:#fff;margin-bottom:4px}.main{min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;gap:16px}.crumb{color:var(--muted);font-size:14px}.topbar-right{display:flex;align-items:center;gap:12px}.status-chip{background:var(--greenbg);color:var(--green);padding:7px 10px;border-radius:30px;font-size:14px;font-weight:700}.avatar{width:34px;height:34px;background:#e8edf6;color:#34445d;border-radius:50%;display:grid;place-items:center;font-weight:800}.content{max-width:1440px;margin:auto;padding:30px 32px 50px}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:24px}.eyebrow{color:var(--blue);font-size:13px;text-transform:uppercase;letter-spacing:1.3px;font-weight:800}.page-head h1{font-size:29px;line-height:1.2;margin:5px 0 7px;letter-spacing:-.6px}.page-head p{color:var(--muted);margin:0;max-width:680px}.actions{display:flex;gap:9px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}.stat,.panel,.mission-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}.stat-icon{background:#f0f4fb;width:34px;height:34px;border-radius:10px;display:grid;place-items:center}.stat strong{font-size:31px;display:block;margin:12px 0 2px;letter-spacing:-1px}.stat small{color:var(--muted)}.panel{padding:20px;margin-bottom:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h2{font-size:17px;margin:0}.panel-head p{margin:3px 0 0;color:var(--muted);font-size:14px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:680px}th{text-align:left;font-size:13px;text-transform:uppercase;letter-spacing:.7px;color:#7b8798;background:#f8fafd;padding:12px}td{padding:14px 12px;border-bottom:1px solid #edf0f5}tr:last-child td{border-bottom:0}tbody tr{cursor:pointer}tbody tr:hover{background:#f8faff}.mission-id{font-weight:800;color:var(--blue);font-size:14px}.main-text{font-weight:700}.subtext{font-size:14px;color:var(--muted);margin-top:2px}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:5px 9px;font-size:13px;font-weight:750;white-space:nowrap}.pill.green{background:var(--greenbg);color:var(--green)}.pill.orange{background:var(--orangebg);color:var(--orange)}.pill.red{background:var(--redbg);color:var(--red)}.pill.blue{background:var(--blue2);color:var(--blue)}.pill.gray{background:#eef1f5;color:#5e6a7a}.bottom-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}.alert-list{display:grid;gap:12px}.alert{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px}.alert-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--orangebg);color:var(--orange);border-radius:10px;flex-shrink:0}.alert strong{display:block;font-size:15px}.alert small{color:var(--muted)}.empty{padding:26px;text-align:center;color:var(--muted)}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-weight:700;font-size:14px}.field input,.field select,.field textarea{width:100%;border:1px solid #d9e0e9;background:#fff;border-radius:9px;padding:11px 12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#8ba8ef;box-shadow:0 0 0 3px #eaf0ff}.hint{font-size:13px;color:var(--muted)}.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}.banner{display:flex;gap:11px;padding:13px 15px;background:#edf4ff;border:1px solid #d8e5ff;color:#315184;border-radius:11px;margin-bottom:18px;font-size:14px}.detail-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:18px}.detail-hero{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.detail-hero h2{font-size:24px;margin:5px 0}.detail-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}.kv{padding:12px;background:#f8fafd;border-radius:10px}.kv small{display:block;color:var(--muted);font-size:13px}.kv strong{display:block;margin-top:4px}.progress{height:8px;background:#edf1f6;border-radius:10px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--green);border-radius:10px}.timeline{display:grid;gap:0}.timeline-item{display:flex;gap:12px;padding:10px 0}.timeline-dot{width:10px;height:10px;border-radius:50%;background:var(--blue);margin:5px 0 0 2px;box-shadow:0 0 0 4px var(--blue2);flex-shrink:0}.timeline-item small{color:var(--muted)}.doc-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);gap:12px}.doc-row:last-child{border:0}.doc-left{display:flex;gap:10px;align-items:center}.doc-icon{background:#f0f3f8;border-radius:9px;padding:9px}.offline-indicator{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--orange);font-weight:700}.offline-indicator span{width:8px;height:8px;border-radius:50%;background:#e79a2d}.photo-preview{max-width:170px;max-height:120px;object-fit:cover;border-radius:9px;display:none;margin-top:8px;border:1px solid var(--line)}.toast{position:fixed;right:22px;bottom:22px;background:#172b43;color:white;padding:13px 17px;border-radius:10px;box-shadow:0 10px 30px #0d1d302b;max-width:360px;z-index:10;display:none}.footer-note{color:var(--muted);font-size:13px;text-align:center;margin:20px 0 0}.mobile-menu{display:none}
+@media(max-width:1050px){.app{grid-template-columns:205px minmax(0,1fr)}.content{padding:24px 20px}.topbar{padding:0 20px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-grid,.detail-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.app{display:block}.sidebar{display:none}.topbar{height:62px;padding:0 16px}.mobile-menu{display:inline-block}.content{padding:20px 14px 36px}.page-head{display:block}.page-head .actions{margin-top:15px}.page-head h1{font-size:25px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:26px}.stat-top{font-size:13px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.detail-kv{grid-template-columns:1fr 1fr}.topbar-right .status-chip{display:none}.panel{padding:15px}.bottom-grid{gap:0}.actions button{flex:1}.form-actions button{flex:1}}
+
+/* Refonte visuelle du tableau de bord, inspirée de la référence fournie */
+:root{--navy:#202226;--blue:#34383d;--blue2:#eff1f3;--ink:#24272b;--muted:#7c838b;--line:#e7e9ec;--bg:#f0f1f2;--shadow:0 10px 30px rgba(35,39,44,.055)}
+body{background:linear-gradient(135deg,#e9eaeb,#f5f5f5 55%,#e9eaeb);color:var(--ink)}
+.app{max-width:1600px;margin:0 auto;grid-template-columns:255px minmax(0,1fr);padding:18px;min-height:100vh;gap:0}
+.sidebar{background:#fff;color:#25282c;border-radius:25px 0 0 25px;padding:28px 16px;gap:30px;border:1px solid #e6e7e9}
+.brand{padding:0 7px 8px}.logo{background:#25282c;color:#fff;border-radius:12px}.brand small{color:#92979e}
+.nav-title{color:#a0a4aa}.nav button{color:#555b63;border-radius:10px}.nav button.active,.nav button:hover{background:#24272b;color:#fff}
+.side-note{background:#f7f8f9;border:1px solid #eceef0;color:#737981}.side-note strong{color:#292d32}
+.main{background:#f8f8f8;border:1px solid #e5e6e8;border-left:0;border-radius:0 25px 25px 0;overflow:hidden}
+.topbar{height:76px;background:#f8f8f8;border:0;padding:0 32px}.content{max-width:none;padding:26px 30px 36px}
+.status-chip{background:#eceef0;color:#5b626a}.avatar{background:#25282c;color:#fff}
+.page-head h1{font-size:30px;letter-spacing:-.8px}.eyebrow{color:#777e86;letter-spacing:1.4px}
+.stat,.panel,.mission-card{border:1px solid #eaebed;box-shadow:0 7px 22px rgba(35,39,44,.045);border-radius:18px}
+.panel{padding:20px}.panel h2{font-size:17px;letter-spacing:-.2px}
+.notification-wrap{position:relative}.notification-button{width:36px;height:36px;padding:0;border-radius:50%;background:#fff;border:1px solid #e6e8eb;color:#25282c;font-size:19px;position:relative}
+.notification-count{position:absolute;right:-3px;top:-4px;background:#26292d;color:#fff;border:2px solid #f8f8f8;border-radius:20px;min-width:17px;height:17px;font-size:12px;display:grid;place-items:center;padding:0 4px}
+.notification-popover{position:absolute;right:0;top:46px;width:310px;background:#fff;border:1px solid #e7e9ec;box-shadow:0 15px 40px #20252b20;border-radius:15px;padding:14px;z-index:30}
+.notification-heading{padding:2px 3px 12px;border-bottom:1px solid #edf0f2}.notification-heading strong,.notification-heading small{display:block}.notification-heading small{font-size:13px;color:#858b92;margin-top:3px}
+.notification-item{display:flex;gap:10px;padding:11px 3px;border-bottom:1px solid #f0f1f3;cursor:pointer}.notification-item:last-child{border:0}.notification-item:hover{background:#fafbfc}.notification-symbol{width:30px;height:30px;border-radius:9px;background:#f0f1f2;display:grid;place-items:center;flex-shrink:0}.notification-item strong{display:block;font-size:14px}.notification-item small{display:block;color:#858b92;font-size:13px;margin-top:2px}
+.dashboard-page .page-head{margin-bottom:20px}.dashboard-heading{align-items:center}
+.dashboard-grid{display:grid;grid-template-columns:1.1fr 1.15fr .85fr;grid-template-areas:"overview progress month" "goals tasks add";gap:15px}
+.overview-card{grid-area:overview;background:#24272b;color:#fff;border-radius:19px;padding:20px;min-height:220px;box-shadow:0 9px 22px #22252a18}
+.overview-top{display:flex;justify-content:space-between;align-items:start}.overview-kicker{font-size:12px;letter-spacing:1.4px;color:#b8bdc3;font-weight:800}.overview-top h2{font-size:17px;margin:4px 0 0}.overview-menu{color:#b8bdc3;letter-spacing:3px}
+.overview-number{display:flex;align-items:center;gap:12px;margin:15px 0 12px}.overview-number strong{font-size:46px;line-height:1;letter-spacing:-2px}.overview-number span{font-size:13px;color:#c6c9cd;line-height:1.35}.overview-divider{height:1px;background:#45494e}
+.overview-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:13px 0}.overview-metrics div{display:grid;gap:2px}.overview-metrics strong{font-size:24px}.overview-metrics span{font-size:12px;color:#c4c8cd}.overview-foot{display:flex;justify-content:space-between;color:#b7bbc0;font-size:12px;margin-top:3px}.overview-live{color:#d8dadc}.overview-live i{display:inline-block;width:6px;height:6px;background:#b8d3c2;border-radius:50%;margin-right:4px}
+.progress-panel{grid-area:progress;min-height:220px}.month-panel{grid-area:month;min-height:220px}.panel-head{margin-bottom:13px}.panel-head p{font-size:13px}.mini-icon{width:29px;height:29px;background:#f1f2f3;border-radius:9px;display:grid;place-items:center;color:#555b62}
+.progress-chart{height:116px;display:flex;gap:8px;align-items:stretch}.chart-y{display:flex;flex-direction:column;justify-content:space-between;color:#9a9fa5;font-size:12px;padding:0 0 0 1px}.progress-chart svg{width:100%;height:100%;overflow:visible}.chart-days{display:flex;justify-content:space-between;padding-left:23px;color:#92989f;font-size:12px;margin-top:3px}.chart-legend{display:flex;gap:14px;font-size:12px;color:#737981;margin-top:9px}.chart-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.legend-dark{background:#292d31}.legend-light{background:#aeb4bb}
+.ring-wrap{display:grid;place-items:center;padding:2px 0 8px}.progress-ring{width:112px;height:112px;border-radius:50%;background:conic-gradient(#292d31 var(--ring-progress,25%),#e9ebed 0);display:grid;place-items:center;position:relative}.progress-ring:before{content:"";position:absolute;inset:8px;background:#fff;border-radius:50%}.progress-ring>div{position:relative;text-align:center}.progress-ring strong{display:block;font-size:23px}.progress-ring small{font-size:12px;color:#8a9097}.ring-caption{text-align:center;font-size:13px;color:#858b92}.ring-caption strong{color:#30343a}.download-report{display:flex;justify-content:space-between;align-items:center;width:100%;padding:9px 12px;border:1px solid #e5e7e9;background:#fff;border-radius:22px;font-size:13px;margin-top:10px;color:#34383d}
+.goals-panel{grid-area:goals;min-height:190px}.tasks-panel{grid-area:tasks;min-height:190px}.add-panel{grid-area:add;min-height:190px;display:flex;flex-direction:column;gap:12px}
+.goal-list{display:grid;gap:12px}.goal-row{display:flex;align-items:center;gap:10px}.goal-check{width:19px;height:19px;border-radius:6px;background:#25292d;color:#fff;display:grid;place-items:center;font-size:13px;flex-shrink:0}.goal-check.pending{background:#f1f2f3;color:#727982}.goal-row strong,.goal-row small{display:block}.goal-row strong{font-size:13px}.goal-row small{font-size:12px;color:#8b9198;margin-top:2px}
+.text-action{background:transparent;color:#646b73;padding:4px;font-size:13px}.mission-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.mission-tile{background:#f7f8f9;border:1px solid #eceef0;border-radius:13px;padding:12px;min-width:0;cursor:pointer;transition:.15s}.mission-tile:hover{transform:translateY(-2px);border-color:#cdd1d6}.mission-tile .tile-id{font-size:12px;color:#8a9097}.mission-tile strong{display:block;font-size:13px;margin:5px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mission-tile small{font-size:12px;color:#858b92;display:block}.mission-tile .pill{font-size:12px;padding:3px 7px;margin-top:8px}
+.add-mission-tile{background:#f8f9fa;border:1px dashed #cbd0d5;border-radius:14px;min-height:105px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#4b5158}.add-mission-tile span{font-size:26px;font-weight:300}.add-mission-tile strong{font-size:13px}.add-mission-tile small{font-size:12px;color:#8a9097;font-weight:400}
+.add-panel-note{display:grid;gap:3px;font-size:13px}.add-panel-note span{color:#858b92;font-size:12px;line-height:1.45}
+.dashboard-bottom{display:grid;grid-template-columns:1.2fr .8fr;gap:15px;margin-top:15px}.dashboard-bottom .panel{margin:0}.scope-panel p{font-size:13px;color:#727981;line-height:1.65;margin:0 0 12px}.scope-tag{display:inline-block;background:#f0f1f2;border-radius:20px;padding:6px 9px;font-size:12px;color:#555c64}
+.dashboard-page .alert{border:0;border-radius:10px;background:#f7f8f9;padding:10px}.dashboard-page .alert-mark{background:#eceef0;color:#50565d}.dashboard-page .alert strong{font-size:13px}.dashboard-page .alert small{font-size:13px}
+@media(max-width:1100px){.dashboard-grid{grid-template-columns:1fr 1fr;grid-template-areas:"overview progress" "month goals" "tasks tasks" "add add"}.app{grid-template-columns:190px minmax(0,1fr)}}
+@media(max-width:700px){.app{display:block;padding:0}.sidebar{display:none;border-radius:0 0 18px 18px}.main{border:0;border-radius:0}.topbar{padding:0 14px}.content{padding:18px 14px 30px}.dashboard-grid{grid-template-columns:1fr;grid-template-areas:"overview" "progress" "month" "goals" "tasks" "add"}.dashboard-bottom{grid-template-columns:1fr}.dashboard-heading{display:block}.dashboard-heading .actions{margin-top:14px}.mission-tiles{grid-template-columns:1fr 1fr}.notification-popover{position:fixed;right:12px;top:62px;width:min(310px,calc(100vw - 24px))}.overview-card{min-height:205px}}
+
+
+.role-switch{border:1px solid #e4e6e9;background:#fff;border-radius:20px;padding:7px 10px;font-size:13px;color:#4d545c;max-width:190px}
+.role-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.role-grid .panel{margin:0}.role-badge{width:36px;height:36px;border-radius:11px;background:#24272b;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;margin-bottom:12px}.role-grid p{font-size:14px;color:#777f87;min-height:38px}.scope-tag{display:inline-block;background:#f0f1f2;border-radius:20px;padding:6px 9px;font-size:12px;color:#555c64}
+#page-trips .panel,#page-validations .panel,#page-documents .panel,#page-roles .panel{margin-bottom:16px}
+@media(max-width:700px){.role-grid{grid-template-columns:1fr}.role-switch{max-width:130px}.topbar-right{gap:6px}.status-chip{display:none}}
+
+/* Connexion */
+body.booting .app,body.booting .login-screen,body:not(.logged) .app,body.logged .login-screen{display:none}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#e9eaeb,#f5f5f5 55%,#e9eaeb)}
+.login-card{width:min(400px,100%);background:#fff;border:1px solid #eaebed;border-radius:22px;box-shadow:0 10px 30px rgba(35,39,44,.08);padding:30px;display:grid;gap:16px}
+.login-logo{width:170px;height:auto;mix-blend-mode:multiply}
+.login-card h1{margin:0;font-size:26px;letter-spacing:-.6px}.login-card p{margin:4px 0 0;color:var(--muted)}
+.login-error{min-height:18px;color:var(--red);font-size:14px;font-weight:650}
+.user-box{display:flex;align-items:center;gap:10px}.user-meta{display:grid;text-align:right;line-height:1.25}.user-meta strong{font-size:14px}.user-meta small{font-size:13px;color:var(--muted)}
+.user-box button{padding:7px 12px;font-size:13px;border-radius:20px}
+@media(max-width:700px){.user-meta{display:none}}
+
+/* Logo FORUS (seul ajout visuel par rapport à la maquette V1) */
+.brand.brand-logo-wrap{flex-direction:column;align-items:flex-start;gap:6px}
+.brand-logo,.topbar-logo{mix-blend-mode:multiply}
+.brand-logo{display:block;width:100%;max-width:172px;height:auto}
+.topbar-logo{display:none;height:30px;width:auto;vertical-align:middle;margin:0 8px}
+@media(max-width:700px){.topbar-logo{display:inline-block;height:28px}.crumb{display:none}}
+</style>
+</head>
+<body class="booting">
+<div id="login-screen" class="login-screen">
+ <form id="login-form" class="login-card">
+  <img class="login-logo" src="assets/forus-logo.jpg" alt="FORUS Africa, transporteur agile">
+  <div><h1>Connexion</h1><p>Transport de marchandise</p></div>
+  <div class="field"><label for="login-email">Email</label><input id="login-email" type="email" autocomplete="username" required placeholder="prenom.nom@forus.ci"></div>
+  <div class="field"><label for="login-password">Mot de passe</label><input id="login-password" type="password" autocomplete="current-password" required></div>
+  <div class="login-error" id="login-error" role="alert"></div>
+  <button class="primary" type="submit">Se connecter</button>
+ </form>
+</div>
+
+<div class="app">
+<aside class="sidebar">
+  <div class="brand brand-logo-wrap"><img class="brand-logo" src="assets/forus-logo.jpg" alt="FORUS Africa, transporteur agile"><small>Transport de marchandise</small></div>
+  <div><div class="nav-title">ESPACE OPÉRATIONS</div><nav class="nav">
+    <button data-page="dashboard" class="active"><span class="ico">▦</span>Tableau de bord</button>
+    <button data-page="missions"><span class="ico">▤</span>Missions</button>
+    <button data-page="trips"><span class="ico">⇄</span>Voyages</button>
+    <button data-page="validations"><span class="ico">✓</span>Écarts à valider</button>
+    <button data-page="documents"><span class="ico">▧</span>Documents</button>
+    <button data-page="create"><span class="ico">＋</span>Créer une mission</button>
+    <button data-page="offline"><span class="ico">↯</span>Saisie hors connexion</button>
+    <button data-page="roles"><span class="ico">⚙</span>Comptes & rôles</button>
+    <button data-page="history"><span class="ico">☰</span>Historique</button>
+  </nav></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><button class="secondary mobile-menu" onclick="toggleMenu()">☰</button><img class="topbar-logo" src="assets/forus-logo.jpg" alt="FORUS"> <span class="crumb">Transport de marchandise / <span id="crumb">Tableau de bord</span></span></div><div class="topbar-right"><span class="status-chip" id="status-chip">● Connexion…</span><span class="user-box"><span class="user-meta"><strong id="user-name">—</strong><small id="user-role">—</small></span><button class="secondary" id="account-link" onclick="showPage('roles')">Mon compte</button><button class="secondary" onclick="logout()">Déconnexion</button></span><div class="notification-wrap"><button class="notification-button" onclick="toggleNotifications()" aria-label="Afficher les notifications">♧<span class="notification-count" id="notification-count">0</span></button><div class="notification-popover" id="notification-popover" hidden><div class="notification-heading"><strong>Notifications</strong><small>Points à traiter</small></div><div id="notification-items"></div></div></div><div class="avatar" id="user-avatar">OP</div></div></header>
+<div class="content">
+<section id="page-dashboard" class="page dashboard-page">
+  <div class="page-head dashboard-heading">
+    <div><div class="eyebrow">Espace opérations · Vue générale</div><h1>Bonjour, équipe opérations !</h1><p>Voici la situation des missions et des voyages à suivre aujourd’hui.</p></div>
+    <div class="actions"><button class="secondary" onclick="showPage('missions')">Voir les missions</button><button class="primary" onclick="showPage('create')">＋ Créer une mission</button></div>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="overview-card">
+      <div class="overview-top"><div><span class="overview-kicker">INFORMATIONS GÉNÉRALES</span><h2>Activité transport</h2></div><span class="overview-menu">•••</span></div>
+      <div class="overview-number"><strong id="stat-active">4</strong><span>Missions actives<br>à traiter</span></div>
+      <div class="overview-divider"></div>
+      <div class="overview-metrics">
+        <div><strong id="stat-trips">6</strong><span>Voyages à suivre</span></div>
+        <div><strong id="stat-gaps">2</strong><span>Écarts à vérifier</span></div>
+        <div><strong id="stat-docs">3</strong><span>Documents manquants</span></div>
+      </div>
+      <div class="overview-foot"><span>Suivi opérationnel V1</span><span class="overview-live"><i></i> Données serveur</span></div>
+    </div>
+
+    <div class="panel progress-panel">
+      <div class="panel-head"><div><h2>Suivi des missions</h2><p>Répartition selon leur état actuel</p></div><span class="mini-icon">⌁</span></div>
+      <div class="progress-chart" aria-label="Graphique illustratif de suivi des missions">
+        <div class="chart-y"><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></div>
+        <svg viewBox="0 0 360 142" role="img" aria-label="Courbes décoratives de suivi">
+          <path d="M4 20H356 M4 50H356 M4 80H356 M4 110H356 M4 140H356" stroke="#e9edf2" stroke-width="1" fill="none"/>
+          <path d="M4 112 C42 90 55 30 91 55 S142 108 177 74 S230 20 265 53 S320 88 356 28" fill="none" stroke="#24282d" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M4 88 C40 100 55 70 91 82 S145 45 177 58 S230 100 265 80 S318 48 356 65" fill="none" stroke="#8a929b" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="chart-days"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
+      <div class="chart-legend"><span><i class="legend-dark"></i>Missions</span><span><i class="legend-light"></i>Voyages</span></div>
+    </div>
+
+    <div class="panel month-panel">
+      <div class="panel-head"><div><h2>Documents & conformité</h2><p>État des bons de livraison</p></div><span class="mini-icon">▤</span></div>
+      <div class="ring-wrap"><div class="progress-ring" id="bl-ring"><div><strong id="bl-percent">25%</strong><small>BL reçus</small></div></div></div>
+      <div class="ring-caption"><strong id="bl-received">1</strong> reçu(s) <span>·</span> <strong id="bl-missing">3</strong> manquant(s)</div>
+      <button class="download-report" onclick="showPage('missions')">Consulter les documents <span>↗</span></button>
+    </div>
+
+    <div class="panel goals-panel">
+      <div class="panel-head"><div><h2>Priorités opérationnelles</h2><p>Les vérifications essentielles de la V1</p></div><span class="mini-icon">✓</span></div>
+      <div class="goal-list">
+        <div class="goal-row"><span class="goal-check">✓</span><div><strong>Suivre les missions actives</strong><small>Consulter l’état des dossiers en cours</small></div></div>
+        <div class="goal-row"><span class="goal-check pending">!</span><div><strong>Vérifier les écarts</strong><small>Faire valider les quantités différentes</small></div></div>
+        <div class="goal-row"><span class="goal-check pending">!</span><div><strong>Récupérer les bons de livraison</strong><small>Document obligatoire avant clôture</small></div></div>
+      </div>
+    </div>
+
+    <div class="panel tasks-panel">
+      <div class="panel-head"><div><h2>Missions à suivre</h2><p>Ouvrir un dossier pour voir son détail</p></div><button class="text-action" onclick="showPage('missions')">Voir tout →</button></div>
+      <div class="mission-tiles" id="dash-table"></div>
+    </div>
+
+    <div class="panel add-panel">
+      <button class="add-mission-tile" onclick="showPage('create')"><span>＋</span><strong>Nouvelle mission</strong><small>Créer un dossier de transport</small></button>
+      <div class="add-panel-note"><strong>À garder en tête</strong><span>Une mission ne peut être clôturée qu’après réception du BL et validation du processus requis.</span></div>
+    </div>
+  </div>
+  <div class="dashboard-bottom">
+    <div class="panel"><div class="panel-head"><div><h2>Points à surveiller</h2><p>Notifications issues des informations enregistrées.</p></div><span class="mini-icon">♧</span></div><div class="alert-list" id="alerts"></div></div>
+    <div class="panel scope-panel"><div class="panel-head"><div><h2>À propos de cette version</h2><p>Ce que couvre le prototype V1</p></div></div><p>La V1 centralise le suivi des missions, des voyages, des quantités et des documents. Les alertes avancées, les dépenses et les accès directs des chauffeurs ou partenaires restent des évolutions ultérieures.</p><span class="scope-tag">Périmètre V1 à valider avec FORUS</span></div>
+  </div>
+</section>
+<section id="page-missions" class="page" hidden>
+  <div class="page-head"><div><div class="eyebrow">Suivi opérationnel</div><h1 id="missions-title">Liste des missions</h1><p>Rechercher une mission et consulter ses voyages, quantités et documents.</p></div><div class="actions"><button class="primary" onclick="showPage('create')">＋ Créer une mission</button></div></div>
+  <div class="panel"><div class="panel-head"><div><h2>Registre des missions</h2><p id="mission-count">Missions enregistrées</p></div><div class="actions"><input id="search" placeholder="Rechercher…" style="border:1px solid var(--line);border-radius:9px;padding:10px;width:190px" oninput="renderMissions()"><select id="filter-status" onchange="renderMissions()" style="border:1px solid var(--line);border-radius:9px;padding:10px"><option value="">Tous les statuts</option><option>À planifier</option><option>En cours</option><option>À vérifier</option><option>Clôturée</option></select></div></div><div class="table-wrap"><table><thead><tr><th>Référence</th><th>Client / destination</th><th>Date prévue</th><th>Voyages</th><th>Statut</th><th>BL</th></tr></thead><tbody id="mission-table"></tbody></table></div><div id="empty-missions" class="empty" hidden>Aucune mission ne correspond à la recherche.</div></div>
+</section>
+<section id="page-create" class="page" hidden>
+  <div class="page-head"><div><div class="eyebrow">Nouveau dossier</div><h1>Créer une mission</h1><p>Les voyages prévus sont saisis manuellement en V1. Le calcul automatique de capacité est prévu pour une version ultérieure.</p></div></div>
+  <div class="banner"><strong>À noter</strong><span>Les champs marqués d’un * sont obligatoires. Les données sont enregistrées sur le serveur FORUS.</span></div>
+  <form id="create-form" class="panel">
+    <div class="panel-head"><div><h2>Informations de la mission</h2><p>Créer un dossier de transport à suivre par l’équipe des opérations.</p></div></div>
+    <div class="form-grid">
+      <div class="field"><label for="client">Client *</label><input id="client" required placeholder="Ex. : Société cliente"></div>
+      <div class="field"><label for="destination">Destination / trajet *</label><input id="destination" required placeholder="Ex. : Abidjan → Yamoussoukro"></div>
+      <div class="field"><label for="date">Date prévue *</label><input id="date" type="date" required></div>
+      <div class="field"><label for="qty">Quantité prévue *</label><input id="qty" type="number" min="1" required placeholder="Ex. : 130"><div class="hint">Saisir une quantité numérique. L’unité est précisée dans les notes.</div></div>
+      <div class="field"><label for="unit">Unité de quantité *</label><select id="unit" required><option value="">Choisir une unité</option><option>tonnes</option><option>palettes</option><option>colis</option><option>unités</option><option>autre</option></select></div>
+      <div class="field"><label for="trips">Nombre de voyages prévus *</label><input id="trips" type="number" min="1" value="1" required><div class="hint">Renseigné manuellement par l’équipe opérations en V1.</div></div>
+      <div class="field"><label for="responsible">Responsable opérationnel</label><input id="responsible" placeholder="Nom du responsable"></div>
+      <div class="field"><label for="reference">Référence client / commande</label><input id="reference" placeholder="Référence facultative"></div>
+      <div class="field full"><label for="notes">Notes utiles</label><textarea id="notes" rows="3" placeholder="Contraintes, consignes ou informations utiles…"></textarea></div>
+    </div>
+    <div class="form-actions"><button type="button" class="secondary" onclick="showPage('missions')">Annuler</button><button type="submit" class="primary">Enregistrer la mission</button></div>
+  </form>
+</section>
+<section id="page-detail" class="page" hidden>
+  <div class="page-head"><div><div class="eyebrow">Dossier de transport</div><h1 id="detail-title">Détail de la mission</h1><p id="detail-subtitle">Consulter les informations opérationnelles de la mission.</p></div><div class="actions"><button class="secondary" onclick="showPage('missions')">← Retour aux missions</button><button class="primary" onclick="showPage('offline')">＋ Saisir une mise à jour</button></div></div>
+  <div id="detail-content"></div>
+</section>
+<section id="page-offline" class="page" hidden>
+  <div class="page-head"><div><div class="eyebrow">Saisie terrain</div><h1>Saisie hors connexion</h1><p>Enregistrer une mise à jour d’un voyage, même si le réseau est indisponible.</p></div><div class="offline-indicator"><span></span> <b id="net-label">Connecté — la saisie hors connexion reste disponible</b></div></div>
+  <div class="banner"><strong>Fonctionnement</strong><span>Sans réseau, les saisies sont conservées sur cet appareil, puis envoyées au serveur dès le retour de la connexion (automatiquement, ou avec le bouton de synchronisation).</span></div>
+  <form id="offline-form" class="panel">
+    <div class="panel-head"><div><h2>Nouvelle mise à jour de voyage</h2><p>Statut, date/heure, quantité et photo éventuelle.</p></div></div>
+    <div class="form-grid">
+      <div class="field full"><label for="off-mission">Mission *</label><select id="off-mission" required></select></div>
+      <div class="field"><label for="off-status">Statut du voyage *</label><select id="off-status" required><option value="">Choisir un statut</option><option>À planifier</option><option>Chargement en cours</option><option>En route</option><option>Livré</option><option>Incident / à vérifier</option></select><div class="hint">Liste provisoire, à confirmer avec FORUS.</div></div>
+      <div class="field"><label for="off-time">Date et heure du constat *</label><input id="off-time" type="datetime-local" required></div>
+      <div class="field"><label for="off-qty">Quantité constatée *</label><input id="off-qty" type="number" min="0" step="0.01" required placeholder="Quantité"><div class="hint">Utilise la même unité que la mission sélectionnée.</div></div>
+      <div class="field"><label for="off-photo">Photo justificative</label><input id="off-photo" type="file" accept="image/*"><img id="photo-preview" class="photo-preview" alt="Aperçu de la photo sélectionnée"></div>
+      <div class="field full"><label for="off-note">Commentaire</label><textarea id="off-note" rows="3" placeholder="Ex. : quantité observée, difficulté rencontrée…"></textarea></div>
+    </div>
+    <div class="form-actions"><button type="button" class="secondary" onclick="showPage('detail')">Retour au dossier</button><button type="submit" class="primary">Enregistrer sur cet appareil</button></div>
+  </form>
+  <div class="panel"><div class="panel-head"><div><h2>File de synchronisation</h2><p>Les saisies en attente de synchronisation.</p></div><button id="sync-btn" class="soft" onclick="syncQueue()">↻ Synchroniser maintenant</button></div><div id="queue"></div></div>
+</section>
+
+<section id="page-trips" class="page" hidden>
+ <div class="page-head"><div><div class="eyebrow">Exploitation · Suivi détaillé</div><h1>Voyages</h1><p>Chaque voyage représente un trajet réalisé dans le cadre d’une mission. Une mission peut contenir plusieurs voyages.</p></div><button class="primary" onclick="showPage('offline')">＋ Enregistrer une mise à jour</button></div>
+ <div class="panel"><div class="panel-head"><div><h2>Voyages enregistrés</h2><p>Statuts, quantités et ressources affectées.</p></div><span class="scope-tag" id="trip-count">—</span></div>
+ <div class="table-wrap"><table><thead><tr><th>Voyage</th><th>Mission / Client</th><th>Chauffeur / Camion</th><th>Prévue</th><th>Livrée</th><th>Écart</th><th>Statut</th><th></th></tr></thead><tbody id="trip-table"></tbody></table></div></div>
+ <div class="panel"><div class="panel-head"><div><h2>Mettre à jour un voyage</h2><p>Le gestionnaire saisit les informations communiquées par le chauffeur.</p></div></div>
+ <form id="trip-form"><div class="form-grid">
+  <div class="field"><label for="trip-select">Voyage</label><select id="trip-select" required></select></div>
+  <div class="field"><label for="trip-status">Nouveau statut</label><select id="trip-status"><option>À planifier</option><option>Chargement en cours</option><option>En route</option><option>Livré</option><option>Incident / à vérifier</option></select></div>
+  <div class="field"><label for="trip-loaded">Quantité chargée</label><input id="trip-loaded" type="number" min="0" step="0.01" placeholder="Ex. 20"></div>
+  <div class="field"><label for="trip-delivered">Quantité livrée</label><input id="trip-delivered" type="number" min="0" step="0.01" placeholder="Ex. 19.5"></div>
+  <div class="field full"><label for="trip-note">Commentaire / information du chauffeur</label><textarea id="trip-note" rows="2" placeholder="Ex. Livraison partielle, attente au chargement…"></textarea></div>
+ </div><div class="form-actions"><button type="button" class="secondary" onclick="showPage('dashboard')">Annuler</button><button class="primary" type="submit">Enregistrer la mise à jour</button></div></form></div>
+</section>
+
+<section id="page-validations" class="page" hidden>
+ <div class="page-head"><div><div class="eyebrow">Manager Solutions Logistiques</div><h1>Écarts à valider</h1><p>Les différences entre quantités prévues, chargées et livrées doivent être examinées avant la clôture de la mission.</p></div></div>
+ <div class="banner"><strong>Règle métier :</strong> une validation est enregistrée sur le voyage concerné. La validation ne modifie pas automatiquement les quantités.</div>
+ <div class="panel"><div class="panel-head"><div><h2>Écarts détectés</h2><p>Les valeurs sont calculées à partir des saisies enregistrées.</p></div><span class="scope-tag" id="validation-count">—</span></div>
+ <div class="table-wrap"><table><thead><tr><th>Voyage</th><th>Mission</th><th>Prévue</th><th>Chargée</th><th>Livrée</th><th>Différence</th><th>Validation</th><th>Action</th></tr></thead><tbody id="validation-table"></tbody></table></div><div id="no-validations" class="empty" hidden>Aucun écart à traiter.</div></div>
+ <div class="panel"><h2>Qui fait quoi ?</h2><p class="hint">Le gestionnaire d’exploitation constate et transmet l’écart. Le Manager Solutions Logistiques examine puis valide ou demande une correction. La décision doit rester traçable.</p></div>
+</section>
+
+<section id="page-documents" class="page" hidden>
+ <div class="page-head"><div><div class="eyebrow">Dossiers de transport</div><h1>Documents</h1><p>Suivre les pièces associées aux missions, en particulier le bon de livraison (BL).</p></div></div>
+ <div class="stats"><div class="stat"><div class="stat-top">BL reçus <span class="stat-icon">✓</span></div><strong id="doc-received">0</strong><small>Déclarés reçus</small></div><div class="stat"><div class="stat-top">BL manquants <span class="stat-icon">!</span></div><strong id="doc-missing">0</strong><small>À récupérer avant clôture</small></div></div>
+ <div class="panel"><div class="panel-head"><div><h2>Documents par mission</h2><p>Le prototype permet de déclarer le BL reçu. Le stockage réel des fichiers sera à développer.</p></div></div><div class="table-wrap"><table><thead><tr><th>Mission</th><th>Client</th><th>Trajet</th><th>Bon de livraison</th><th>Action</th></tr></thead><tbody id="documents-table"></tbody></table></div></div>
+</section>
+
+<section id="page-history" class="page" hidden>
+ <div class="page-head"><div><div class="eyebrow" id="history-eyebrow">Traçabilité</div><h1 id="history-title">Historique</h1><p id="history-sub">Actions enregistrées dans l’application.</p></div></div>
+ <div class="panel"><div class="panel-head"><div><h2>Activité récente</h2><p>Les 200 dernières actions, de la plus récente à la plus ancienne.</p></div><span class="scope-tag" id="history-count">—</span></div>
+ <div class="table-wrap"><table><thead><tr><th>Date</th><th>Personne</th><th>Rôle</th><th>Action</th></tr></thead><tbody id="history-table"></tbody></table></div><div id="no-history" class="empty" hidden>Aucune activité enregistrée.</div></div>
+</section>
+
+<section id="page-roles" class="page" hidden>
+ <div class="page-head"><div><div class="eyebrow" id="roles-eyebrow">Administration</div><h1 id="roles-title">Comptes & rôles</h1><p id="roles-sub">Créer les comptes, attribuer les rôles et gérer les accès à l’application.</p></div></div>
+ <div class="banner">Chaque personne se connecte avec son propre compte. Son rôle détermine ses menus et ses actions, et les droits sont contrôlés par le serveur. Un rôle peut être attribué à plusieurs personnes.</div>
+ <div class="panel" id="account-panel"><div class="panel-head"><div><h2>Mon compte</h2><p id="account-info"></p></div></div>
+ <form id="pwd-form"><div class="form-grid">
+  <div class="field"><label for="pwd-current">Mot de passe actuel</label><input id="pwd-current" type="password" autocomplete="current-password" required></div>
+  <div class="field"><label for="pwd-new">Nouveau mot de passe</label><input id="pwd-new" type="password" minlength="8" autocomplete="new-password" required><div class="hint">8 caractères minimum.</div></div>
+ </div><div class="form-actions"><button class="primary" type="submit">Changer mon mot de passe</button></div></form></div>
+ <div class="panel" id="admin-panel" hidden><div class="panel-head"><div><h2>Gestion des comptes</h2><p>Créer des comptes, attribuer les rôles, réinitialiser un mot de passe, activer ou désactiver un accès.</p></div><span class="scope-tag" id="user-count">—</span></div>
+ <div class="table-wrap"><table><thead><tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="users-table"></tbody></table></div>
+ <h2 style="margin:22px 0 12px">Nouveau compte</h2>
+ <form id="user-form"><div class="form-grid">
+  <div class="field"><label for="uf-prenom">Prénom</label><input id="uf-prenom" required></div>
+  <div class="field"><label for="uf-nom">Nom</label><input id="uf-nom" required></div>
+  <div class="field"><label for="uf-email">Email *</label><input id="uf-email" type="email" required placeholder="prenom.nom@forus.ci"></div>
+  <div class="field"><label for="uf-role">Rôle *</label><select id="uf-role" required><option value="EX">Exploitation</option><option value="MS">Manager Solutions Logistiques</option><option value="CF">Comptabilité & Finance</option><option value="DG">Direction générale</option><option value="AD">Administrateur technique</option></select></div>
+  <div class="field full"><label for="uf-password">Mot de passe initial *</label><input id="uf-password" type="text" minlength="8" required autocomplete="off"><div class="hint">8 caractères minimum. La personne pourra le changer dans « Mon compte ».</div></div>
+ </div><div class="form-actions"><button class="primary" type="submit">Créer le compte</button></div></form></div>
+
+ <div class="role-grid">
+  <div class="panel"><div class="role-badge">AD</div><h2>Administrateur technique</h2><p>Gère les comptes, les rôles et les accès à l’application.</p><span class="scope-tag">Administration</span></div>
+  <div class="panel"><div class="role-badge">EX</div><h2>Exploitation</h2><p>Crée les missions, affecte les ressources, planifie les voyages et saisit les mises à jour.</p><span class="scope-tag">Opérations quotidiennes</span></div>
+  <div class="panel"><div class="role-badge">MS</div><h2>Manager Solutions Logistiques</h2><p>Examine et valide les écarts de quantité signalés.</p><span class="scope-tag">Validation des écarts</span></div>
+  <div class="panel"><div class="role-badge">CF</div><h2>Comptabilité & finance</h2><p>Donne son avis avant la clôture de la mission.</p><span class="scope-tag">Avis comptable</span></div>
+  <div class="panel"><div class="role-badge">DG</div><h2>Direction générale</h2><p>Consulte le tableau de bord et les indicateurs de suivi.</p><span class="scope-tag">Consultation</span></div>
+ </div>
+ <div class="panel"><h2>Ressources sans compte en V1</h2><p class="hint">Les chauffeurs et transporteurs partenaires sont enregistrés comme ressources affectées aux voyages. Ils ne se connectent pas directement à l’application dans cette première version.</p></div>
+</section>
+<p class="footer-note">Transport de marchandise • Version 1</p>
+</div>
+</main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script>
+const API_BASE=(typeof window.FORUS_API_BASE==='string')?window.FORUS_API_BASE:(location.protocol==='file:'?'http://localhost:3000':'');
+const API=API_BASE+'/api',QUEUE_KEY='forus_queue_v1',CACHE_KEY='forus_cache_v1',SESSION_KEY='forus_session_v1';
+const ROLE_LABELS={EX:'Exploitation',MS:'Manager Solutions Logistiques',CF:'Comptabilité',AD:'Administrateur technique',DG:'Direction générale'};
+const ROLE_FULL={AD:'Administrateur technique',EX:'Exploitation',MS:'Manager Solutions Logistiques',CF:'Comptabilité & Finance',DG:'Direction générale'};
+let db={missions:[],trips:[],queue:loadQueue(),users:[]}, currentMission=null, previousPage='dashboard', currentRole='', token=null, me=null, serverOnline=true;
+function loadQueue(){try{const q=JSON.parse(localStorage.getItem(QUEUE_KEY));return Array.isArray(q)?q:[]}catch(e){return[]}}
+function saveQueue(){let n=0;db.queue=db.queue.filter(i=>!i.update.synced||++n<=20);try{localStorage.setItem(QUEUE_KEY,JSON.stringify(db.queue))}catch(e){toast('Stockage de l’appareil plein : saisie non conservée.')}}
+function setOnline(v){const was=serverOnline;serverOnline=v;const chip=document.getElementById('status-chip');if(chip)chip.textContent=v?'● Connecté au serveur':'● Hors connexion';const lab=document.getElementById('net-label');if(lab)lab.textContent=v?'Connecté — la saisie hors connexion reste disponible':'Hors connexion — saisies conservées sur cet appareil';if(v&&!was&&token&&db.queue.some(i=>!i.update.synced))setTimeout(()=>syncQueue(true),300)}
+function netError(){const e=new Error('Serveur injoignable. Vérifiez la connexion.');e.network=true;return e}
+async function api(path,opt={}){
+ let r;try{r=await fetch(API+path,{method:opt.method||'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:opt.body!==undefined?JSON.stringify(opt.body):undefined})}catch(e){setOnline(false);throw netError()}
+ const d=await r.json().catch(()=>({}));
+ if(r.status===401&&token){logout('Session expirée, veuillez vous reconnecter.');const er=new Error(d.message||'Session expirée.');er.status=401;throw er}
+ if(!r.ok){const er=new Error(d.message||('Erreur '+r.status));er.status=r.status;throw er}
+ setOnline(true);return d}
+function loadSession(){try{return JSON.parse(localStorage.getItem(SESSION_KEY))}catch(e){return null}}
+function logout(msg){token=null;me=null;currentRole='';try{localStorage.removeItem(SESSION_KEY);localStorage.removeItem(CACHE_KEY)}catch(e){}db.missions=[];db.trips=[];db.users=[];document.body.classList.remove('logged','booting');const f=document.getElementById('login-form');if(f)f.reset();const er=document.getElementById('login-error');if(er)er.textContent=typeof msg==='string'?msg:'';const pop=document.getElementById('notification-popover');if(pop)pop.hidden=true}
+async function enterApp(){
+ document.body.dataset.role=me.role;applyRoleUI();
+ document.body.classList.remove('booting');document.body.classList.add('logged');
+ currentRole=ROLE_LABELS[me.role]||'';
+ document.getElementById('user-name').textContent=((me.prenom||'')+' '+(me.nom||'')).trim()||me.email;
+ document.getElementById('user-role').textContent=ROLE_FULL[me.role]||me.role;
+ document.getElementById('user-avatar').textContent=(((me.prenom||'')[0]||'')+((me.nom||'')[0]||'')).toUpperCase()||me.email[0].toUpperCase();
+ document.getElementById('admin-panel').hidden=me.role!=='AD';
+ showPage('dashboard');
+ try{await refresh()}catch(e){if(e.status!==401)fail(e)}
+ currentMission=db.missions[0]?.id||null;rerender();
+ if(serverOnline&&db.queue.some(i=>!i.update.synced))syncQueue(true)}
+async function refresh(){try{const d=await api('/load');db.missions=d.missions;db.trips=d.trips;try{localStorage.setItem(CACHE_KEY,JSON.stringify({missions:d.missions,trips:d.trips}))}catch(e){}return true}catch(e){if(e.network){try{const c=JSON.parse(localStorage.getItem(CACHE_KEY));if(c){db.missions=c.missions;db.trips=c.trips}}catch(x){}toast('Serveur injoignable : dernières données connues affichées.');return false}throw e}}
+function fail(e){toast((e&&e.message)||'Une erreur est survenue.')}
+function rerender(){renderAll();if(!document.getElementById('page-detail').hidden)renderDetail();if(!document.getElementById('page-offline').hidden)renderQueue()}
+async function act(fn,okMsg){try{const r=await fn();await refresh();rerender();toast(typeof okMsg==='function'?okMsg(r):(okMsg||r.message||'Enregistré.'));return r}catch(e){fail(e)}}
+function fmtTime(s){const d=new Date(s);return s&&!isNaN(d)?d.toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):String(s??'')}
+function allUpdates(m){return (m.updates||[]).concat(db.queue.filter(q=>q.missionId===m.id&&!q.update.synced).map(q=>q.update))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function statusClass(s){if(['Livré','Clôturée'].includes(s))return 'green';if(['À vérifier','Incident / à vérifier'].includes(s))return 'orange';if(['En route','En cours','Chargement en cours'].includes(s))return 'blue';return 'gray'}
+function pill(s){return `<span class="pill ${statusClass(s)}">${esc(s)}</span>`}
+function showPage(page){if(me&&!pageAllowed(page))page='dashboard';document.querySelectorAll('.page').forEach(p=>p.hidden=true);const target=document.getElementById('page-'+page);if(target)target.hidden=false;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const labels={dashboard:'Tableau de bord',missions:'Missions',trips:'Voyages',validations:'Écarts à valider',documents:'Documents',roles:'Comptes & rôles',create:'Créer une mission',detail:'Détail de mission',offline:'Saisie hors connexion'};document.getElementById('crumb').textContent=(page!=='detail'&&navLabel(page))||(page==='roles'&&me&&me.role!=='AD'?'Mon compte':labels[page])||'Missions';if(page==='dashboard')renderDashboard();if(page==='missions')renderMissions();if(page==='detail')renderDetail();if(page==='offline'){fillMissionSelect();renderQueue()}if(page==='trips')renderTrips();if(page==='validations')renderValidations();if(page==='documents')renderDocuments();if(page==='roles')renderAccounts();if(page==='history')renderHistory();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function toggleMenu(){const side=document.querySelector('.sidebar');side.style.display=side.style.display==='flex'?'none':'flex';side.style.position='fixed';side.style.zIndex='20';side.style.top='0';side.style.bottom='0';side.style.width='240px'}
+function openMission(id){currentMission=id;showPage('detail')}
+function renderDashboard(){
+ const active=db.missions.filter(m=>!['Clôturée','Livré'].includes(m.status)).length;
+ document.getElementById('stat-active').textContent=active;
+ document.getElementById('stat-trips').textContent=db.missions.filter(m=>!['Clôturée','Livré'].includes(m.status)).reduce((a,m)=>a+Number(m.trips||1),0);
+ document.getElementById('stat-gaps').textContent=db.missions.filter(m=>m.status==='À vérifier'||(m.delivered!==undefined&&Number(m.delivered)<Number(m.qty))).length;
+ document.getElementById('stat-docs').textContent=db.missions.filter(m=>!m.bl).length;
+ const dash=document.getElementById('dash-table');
+ dash.innerHTML=db.missions.slice(0,4).map(m=>`<div class="mission-tile" onclick="openMission('${m.id}')"><span class="tile-id">${esc(m.id)} · ${esc(m.date)}</span><strong>${esc(m.client)}</strong><small>${esc(m.destination)} · ${esc(m.trips)} voyage(s)</small>${pill(m.status)}</div>`).join('')||'<div class="empty">Aucune mission enregistrée.</div>';
+ const received=db.missions.filter(m=>m.bl).length, missing=db.missions.length-received, pct=db.missions.length?Math.round(received/db.missions.length*100):0;
+ document.getElementById('bl-percent').textContent=pct+'%';document.getElementById('bl-received').textContent=received;document.getElementById('bl-missing').textContent=missing;document.getElementById('bl-ring').style.setProperty('--ring-progress',pct+'%');
+ const alerts=[];db.missions.forEach(m=>{if(!m.bl)alerts.push({icon:'▧',title:'Bon de livraison manquant · '+m.id,desc:m.client+' · requis avant clôture',id:m.id});if(m.status==='À vérifier')alerts.push({icon:'⚑',title:'Mission à vérifier · '+m.id,desc:'Contrôler les quantités et transmettre l’écart au responsable.',id:m.id})});
+ document.getElementById('alerts').innerHTML=alerts.slice(0,4).map(a=>`<div class="alert" onclick="openMission('${a.id}')" style="cursor:pointer"><div class="alert-mark">${a.icon}</div><div><strong>${esc(a.title)}</strong><small>${esc(a.desc)}</small></div></div>`).join('')||'<div class="empty">Aucun point signalé.</div>';
+ renderNotifications(alerts);
+}
+function renderNotifications(alerts){
+ const count=document.getElementById('notification-count');if(!count)return;
+ count.textContent=alerts.length;count.style.display=alerts.length?'grid':'none';
+ const target=document.getElementById('notification-items');
+ target.innerHTML=alerts.length?alerts.slice(0,6).map(a=>`<div class="notification-item" onclick="openMission('${a.id}');toggleNotifications(true)"><span class="notification-symbol">${a.icon}</span><span><strong>${esc(a.title)}</strong><small>${esc(a.desc)}</small></span></div>`).join(''):'<div class="empty">Aucune notification à traiter.</div>';
+}
+function toggleNotifications(forceClose=false){
+ const pop=document.getElementById('notification-popover');if(!pop)return;
+ pop.hidden=forceClose?true:!pop.hidden;
+}
+document.addEventListener('click',e=>{
+ const wrap=document.querySelector('.notification-wrap');
+ if(wrap&&!wrap.contains(e.target)){const pop=document.getElementById('notification-popover');if(pop)pop.hidden=true;}
+});
+
+
+function missionForTrip(t){return db.missions.find(m=>m.id===t.missionId)||{client:'Mission inconnue',destination:'—',unit:'—'}}
+function renderTrips(){
+ const body=document.getElementById('trip-table');if(!body)return;
+ body.innerHTML=db.trips.map(t=>{const m=missionForTrip(t),gap=Number(t.planned)-Number(t.delivered||0);return `<tr><td><strong>${esc(t.id)}</strong></td><td>${esc(t.missionId)}<div class="subtext">${esc(m.client)}</div></td><td>${esc(t.driver)}<div class="subtext">${esc(t.truck)}</div></td><td>${esc(t.planned)} ${esc(m.unit)}</td><td>${esc(t.delivered||0)} ${esc(m.unit)}</td><td>${Math.abs(gap)>0.001?`<span class="pill orange">${gap>0?'-':'+'}${Math.abs(gap)} ${esc(m.unit)}</span>`:'<span class="pill green">Conforme</span>'}</td><td>${pill(t.status)}</td><td>${can('updateTrip')?`<button class="soft" onclick="selectTrip('${t.id}')">Mettre à jour</button>`:''}</td></tr>`}).join('');
+ document.getElementById('trip-count').textContent=db.trips.length+' voyages';
+ const sel=document.getElementById('trip-select');const old=sel.value;sel.innerHTML=db.trips.map(t=>`<option value="${t.id}">${t.id} · ${t.missionId} · ${missionForTrip(t).client}</option>`).join('');if(db.trips.some(t=>t.id===old))sel.value=old;
+}
+function selectTrip(id){const t=db.trips.find(x=>x.id===id);if(!t)return;showPage('trips');document.getElementById('trip-select').value=id;document.getElementById('trip-status').value=t.status;document.getElementById('trip-loaded').value=t.loaded||'';document.getElementById('trip-delivered').value=t.delivered||'';}
+document.getElementById('trip-form').addEventListener('submit',async e=>{
+ e.preventDefault();const form=e.target,id=document.getElementById('trip-select').value;if(!id)return;
+ const body={status:document.getElementById('trip-status').value,note:document.getElementById('trip-note').value.trim()};
+ const l=document.getElementById('trip-loaded').value,d=document.getElementById('trip-delivered').value;if(l!=='')body.loaded=Number(l);if(d!=='')body.delivered=Number(d);
+ const r=await act(()=>api('/trips/'+id,{method:'PUT',body}));
+ if(r){form.reset();showPage('trips')}
+});
+function renderValidations(){
+ const rows=db.trips.filter(t=>Math.abs(Number(t.planned)-Number(t.delivered||0))>0.001);
+ document.getElementById('validation-count').textContent=rows.filter(t=>!t.ecartValide).length+' à traiter';
+ document.getElementById('no-validations').hidden=!!rows.length;
+ document.getElementById('validation-table').innerHTML=rows.map(t=>{const m=missionForTrip(t),d=Number(t.planned)-Number(t.delivered||0);return `<tr><td><strong>${t.id}</strong></td><td>${t.missionId}<div class="subtext">${esc(m.client)}</div></td><td>${t.planned} ${esc(m.unit)}</td><td>${t.loaded||0} ${esc(m.unit)}</td><td>${t.delivered||0} ${esc(m.unit)}</td><td><span class="pill orange">${d>0?'-':'+'}${Math.abs(d)} ${esc(m.unit)}</span></td><td>${t.ecartValide?'<span class="pill green">Validé</span>':(t.refused?`<span class="pill red" title="${esc(t.refusalComment||'')}">Refusé</span>`:'<span class="pill orange">En attente</span>')}</td><td>${t.ecartValide?'<span class="hint">Décision enregistrée</span>':(can('validateGap')?`<div class="actions"><button class="primary" onclick="validateGap('${t.id}')">Valider</button><button class="secondary" onclick="rejectGap('${t.id}')">Refuser</button></div>`:'<span class="hint">Consultation</span>')}</td></tr>`}).join('');
+}
+
+function renderDocuments(){
+ const received=db.missions.filter(m=>m.bl).length;document.getElementById('doc-received').textContent=received;document.getElementById('doc-missing').textContent=db.missions.length-received;
+ document.getElementById('documents-table').innerHTML=db.missions.map(m=>`<tr><td><strong>${m.id}</strong></td><td>${esc(m.client)}</td><td>${esc(m.destination)}</td><td>${m.bl?'<span class="pill green">BL reçu</span>':'<span class="pill red">BL manquant</span>'}</td><td>${m.bl?'<span class="hint">Enregistré</span>':(can('addBL')?`<button class="soft" onclick="addBL('${m.id}')">Déclarer reçu</button>`:'<span class="hint">En attente</span>')}</td></tr>`).join('');
+}
+function renderMissions(){
+ const q=(document.getElementById('search')?.value||'').toLowerCase(), st=document.getElementById('filter-status')?.value||'';
+ const list=db.missions.filter(m=>(!st||m.status===st)&&[m.id,m.client,m.destination,m.reference].join(' ').toLowerCase().includes(q));
+ document.getElementById('mission-count').textContent=`${list.length} mission(s) affichée(s) sur ${db.missions.length}`;
+ document.getElementById('mission-table').innerHTML=list.map(m=>`<tr onclick="openMission('${m.id}')"><td><div class="mission-id">${esc(m.id)}</div><div class="subtext">${esc(m.reference||'Sans référence')}</div></td><td><div class="main-text">${esc(m.client)}</div><div class="subtext">${esc(m.destination)}</div></td><td>${esc(m.date)}</td><td>${esc(m.trips)} voyage(s)</td><td>${pill(m.status)}</td><td>${m.bl?'<span class="pill green">Reçu</span>':'<span class="pill red">Manquant</span>'}</td></tr>`).join('');
+ document.getElementById('empty-missions').hidden=!!list.length;
+}
+document.getElementById('create-form').addEventListener('submit',async e=>{
+ e.preventDefault();const form=e.target,v=id=>document.getElementById(id).value.trim();
+ const body={client:v('client'),destination:v('destination'),date:document.getElementById('date').value,qty:Number(document.getElementById('qty').value),unit:document.getElementById('unit').value,trips:Number(document.getElementById('trips').value),responsible:v('responsible'),reference:v('reference'),notes:v('notes')};
+ const r=await act(()=>api('/missions',{method:'POST',body}));
+ if(r){currentMission=r.missionId;form.reset();document.getElementById('trips').value=1;showPage('detail')}
+});
+function renderDetail(){
+ let m=db.missions.find(x=>x.id===currentMission);if(!m){document.getElementById('detail-content').innerHTML='<div class="panel empty">Sélectionnez une mission dans la liste.</div>';return}
+ document.getElementById('detail-title').textContent=m.id+' · '+m.client;document.getElementById('detail-subtitle').textContent=m.destination+' · Date prévue : '+m.date;
+ const percent=Math.min(100,Math.round(Number(m.delivered||0)/Math.max(1,Number(m.qty||1))*100));
+ document.getElementById('detail-content').innerHTML=`
+ <div class="detail-grid"><div>
+  <div class="panel"><div class="detail-hero"><div><div class="eyebrow">${esc(m.reference||'Référence non renseignée')}</div><h2>${esc(m.destination)}</h2><div class="subtext">Client : ${esc(m.client)}</div></div>${pill(m.status)}</div>
+   <div class="detail-kv"><div class="kv"><small>Quantité prévue</small><strong>${esc(m.qty)} ${esc(m.unit)}</strong></div><div class="kv"><small>Voyages planifiés</small><strong>${esc(m.trips)} voyage(s)</strong></div><div class="kv"><small>Quantité livrée / constatée</small><strong>${esc(m.delivered??0)} ${esc(m.unit)}</strong></div><div class="kv"><small>Responsable opérationnel</small><strong>${esc(m.responsible||'À renseigner')}</strong></div></div>
+   <div><div style="display:flex;justify-content:space-between;gap:10px"><strong>Avancement des quantités</strong><span>${percent}%</span></div><div class="progress"><span style="width:${percent}%"></span></div><div class="subtext">Cette barre illustre le rapport entre la quantité constatée et la quantité prévue.</div></div>
+   ${can('addUpdate')&&m.status!=='Clôturée'?`<div class="actions" style="margin-top:18px"><button class="soft" onclick="showPage('offline')">＋ Ajouter une mise à jour</button><button class="secondary" onclick="toggleMissionStatus('${m.id}')">Modifier le statut</button></div>`:''}
+  </div>
+  <div class="panel"><div class="panel-head"><div><h2>Historique des mises à jour</h2><p>Informations saisies par l’équipe des opérations.</p></div></div><div class="timeline">${allUpdates(m).slice().reverse().map(u=>`<div class="timeline-item"><div class="timeline-dot"></div><div><strong>${esc(u.status)} · ${esc(u.qty)} ${esc(m.unit)}</strong><div class="subtext">${esc(fmtTime(u.time))} ${u.note?'· '+esc(u.note):''}</div>${u.photo?(String(u.photo).startsWith('/uploads/')?`<small><a href="${esc(API_BASE+u.photo)}" target="_blank" rel="noopener">Photo jointe</a></small>`:'<small>Photo jointe</small>'):''}</div></div>`).join('')||'<div class="empty">Aucune mise à jour enregistrée pour cette mission.</div>'}</div></div>
+ </div><div>
+  <div class="panel"><div class="panel-head"><div><h2>Documents de la mission</h2><p>Pièces nécessaires au suivi et à la clôture.</p></div></div>
+   <div class="doc-row"><div class="doc-left"><div class="doc-icon">▧</div><div><strong>Bon de livraison (BL)</strong><div class="subtext">${m.bl?'Document déclaré reçu':'Document obligatoire manquant'}</div></div></div>${m.bl?'<span class="pill green">Reçu</span>':(can('addBL')?'<button class="soft" data-bl-id="'+m.id+'" onclick="addBL(this.dataset.blId)">Ajouter BL</button>':'<span class="pill red">Manquant</span>')}</div>
+   <div class="doc-row"><div class="doc-left"><div class="doc-icon">▤</div><div><strong>Autres documents</strong><div class="subtext">Liste à confirmer avec FORUS</div></div></div><span class="pill gray">À confirmer</span></div>
+   <div class="banner" style="margin-top:15px;margin-bottom:0"><span>La clôture est bloquée tant que le BL n’est pas déclaré reçu. La validation finale dépend aussi du processus comptable de FORUS.</span></div>
+   <div class="form-actions" style="justify-content:flex-start;flex-wrap:wrap">${m.status!=='Clôturée'&&can('accountingOpinion')?`<button class="primary" onclick="accountingOpinion('${m.id}')">Enregistrer l’avis comptable</button>`:''}${m.status!=='Clôturée'&&can('close')?`<button class="primary" onclick="closeMission('${m.id}')">Clôturer la mission</button>`:''}</div><div class="hint">Avis comptable : ${m.accountingApproved?'Enregistré':'En attente'}</div>
+  </div>
+  <div class="panel"><div class="panel-head"><div><h2>Consignes</h2><p>Notes du dossier</p></div></div><p style="margin:0">${esc(m.notes||'Aucune note renseignée.')}</p><div class="subtext" style="margin-top:14px">Écart signalé : si la quantité livrée diffère de la quantité prévue, faire vérifier et valider par le responsable concerné.</div></div>
+ </div></div>`;
+}
+async function addBL(id){if(!confirm('Déclarer le bon de livraison comme reçu ?'))return;await act(()=>api('/documents',{method:'POST',body:{missionId:id,type:'BL'}}))}
+async function accountingOpinion(id){if(!can('accountingOpinion')){toast('Action réservée à la Comptabilité.');return;}await act(()=>api('/missions/'+id+'/accounting-opinion',{method:'PUT'}))}
+async function closeMission(id){await act(()=>api('/missions/'+id+'/close',{method:'PUT'}))}
+async function toggleMissionStatus(id){const m=db.missions.find(x=>x.id===id);if(!m)return;const opts=['À planifier','En cours','À vérifier','Clôturée'];const chosen=prompt('Saisir le nouveau statut (liste provisoire) :\n'+opts.join(' / '),m.status);if(!chosen)return;if(!opts.includes(chosen)){toast('Statut non reconnu.');return}await act(()=>api('/missions/'+id,{method:'PUT',body:{status:chosen}}),'Statut mis à jour.')}
+function fillMissionSelect(){const el=document.getElementById('off-mission');const old=el.value;el.innerHTML=db.missions.map(m=>`<option value="${esc(m.id)}">${esc(m.id)} · ${esc(m.client)}</option>`).join('');if(db.missions.some(m=>m.id===old))el.value=old;else if(currentMission&&db.missions.some(m=>m.id===currentMission))el.value=currentMission;const now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());document.getElementById('off-time').value=now.toISOString().slice(0,16)}
+document.getElementById('off-photo').addEventListener('change',e=>{const f=e.target.files[0],img=document.getElementById('photo-preview');if(f){if(f.size>1500000){toast('Photo trop volumineuse (limite : 1,5 Mo).');e.target.value='';img.style.display='none';return}img.src=URL.createObjectURL(f);img.style.display='block'}else img.style.display='none'});
+document.getElementById('offline-form').addEventListener('submit',e=>{
+ e.preventDefault();const form=e.target,id=document.getElementById('off-mission').value,m=db.missions.find(x=>x.id===id);if(!m){toast('Choisir une mission valide.');return}
+ const f=document.getElementById('off-photo').files[0];
+ const finish=async photo=>{
+  const u={status:document.getElementById('off-status').value,time:document.getElementById('off-time').value,qty:Number(document.getElementById('off-qty').value),note:document.getElementById('off-note').value.trim(),photo:photo||''};
+  try{await api('/missions/'+id+'/updates',{method:'POST',body:u});await refresh();toast('Mise à jour enregistrée.')}
+  catch(err){if(!err.network){fail(err);return}db.queue.unshift({id:'q'+Date.now(),missionId:id,client:m.client,update:{...u,synced:false}});saveQueue();toast('Hors connexion : mise à jour conservée sur cet appareil, envoi au retour du réseau.')}
+  form.reset();document.getElementById('photo-preview').style.display='none';currentMission=id;rerender();showPage('detail')};
+ if(f){const r=new FileReader();r.onload=()=>finish(r.result);r.onerror=()=>finish('');r.readAsDataURL(f)}else finish('');
+});
+function renderQueue(){const q=document.getElementById('queue');if(!db.queue.length){q.innerHTML='<div class="empty">Aucune saisie en attente de synchronisation.</div>';return}q.innerHTML=db.queue.map((item,i)=>`<div class="doc-row"><div class="doc-left"><div class="doc-icon">↯</div><div><strong>${esc(item.missionId)} · ${esc(item.update.status)}</strong><div class="subtext">${esc(fmtTime(item.update.time))} · ${esc(item.update.qty)} · ${item.update.photo?'photo jointe':'sans photo'}${item.update.error?' · '+esc(item.update.error):''}</div></div></div>${item.update.synced?'<span class="pill green">Synchronisée</span>':'<span class="pill orange">En attente</span>'}</div>`).join('')}
+async function syncQueue(auto){
+ const pending=db.queue.filter(i=>!i.update.synced).reverse();
+ if(!pending.length){if(!auto)toast('Aucune saisie en attente.');return}
+ let n=0,refused=0;
+ for(const item of pending){
+  try{await api('/missions/'+item.missionId+'/updates',{method:'POST',body:{...item.update,offline:true}});item.update.synced=true;item.update.photo=item.update.photo?'envoyée':'';delete item.update.error;n++}
+  catch(e){if(e.network)break;item.update.error=e.message;refused++}
+ }
+ saveQueue();if(n)await refresh().catch(()=>{});rerender();
+ toast(n?`${n} saisie(s) synchronisée(s) avec le serveur.`:(refused?'Saisie refusée par le serveur : voir le détail dans la file.':'Serveur injoignable : les saisies restent sur l’appareil.'))}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.style.display='none',3600)}
+function renderAll(){renderDashboard();renderMissions();renderTrips();renderValidations();renderDocuments();applyRoleUI()}
+renderAll();
+
+// ----- Connexion -----
+document.getElementById('login-form').addEventListener('submit',async e=>{
+ e.preventDefault();const err=document.getElementById('login-error');err.textContent='';
+ let r,d;try{r=await fetch(API+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('login-email').value.trim(),password:document.getElementById('login-password').value})});d=await r.json().catch(()=>({}))}catch(x){err.textContent='Serveur injoignable. Vérifiez la connexion.';return}
+ if(!r.ok){err.textContent=d.message||'Connexion impossible.';return}
+ token=d.token;me=d.user;try{localStorage.setItem(SESSION_KEY,JSON.stringify({token,user:me}))}catch(x){}
+ e.target.reset();await enterApp()});
+
+// ----- Mon compte et gestion des comptes -----
+document.getElementById('pwd-form').addEventListener('submit',async e=>{
+ e.preventDefault();const form=e.target;
+ try{const r=await api('/auth/password',{method:'PUT',body:{current:document.getElementById('pwd-current').value,password:document.getElementById('pwd-new').value}});form.reset();toast(r.message)}catch(err){fail(err)}});
+async function renderAccounts(){
+ if(!me)return;
+ document.getElementById('account-info').textContent=me.email+' · '+(ROLE_FULL[me.role]||me.role);
+ if(me.role!=='AD')return;
+ try{db.users=(await api('/users')).users}catch(e){fail(e);return}
+ document.getElementById('user-count').textContent=db.users.length+' compte(s)';
+ document.getElementById('users-table').innerHTML=db.users.map(u=>{const self=u.id===me.id,id=esc(u.id);
+  return `<tr style="cursor:default"><td><div class="main-text">${esc(((u.prenom||'')+' '+(u.nom||'')).trim()||'—')}</div></td><td>${esc(u.email)}</td><td><select ${self?'disabled':''} onchange="changeUserRole('${id}',this.value)" style="border:1px solid var(--line);border-radius:9px;padding:8px">${Object.keys(ROLE_FULL).map(c=>`<option value="${c}" ${c===u.role?'selected':''}>${esc(ROLE_FULL[c])}</option>`).join('')}</select></td><td>${u.actif===false?'<span class="pill red">Désactivé</span>':'<span class="pill green">Actif</span>'}</td><td><div class="actions"><button class="soft" onclick="resetUserPassword('${id}')">Mot de passe</button>${self?'':`<button class="${u.actif===false?'soft':'danger'}" onclick="toggleUser('${id}',${u.actif===false})">${u.actif===false?'Activer':'Désactiver'}</button>`}</div></td></tr>`}).join('')}
+async function changeUserRole(id,role){try{const r=await api('/users/'+id+'/role',{method:'PUT',body:{role}});toast(r.message)}catch(e){fail(e)}renderAccounts()}
+async function toggleUser(id,actif){try{const r=await api('/users/'+id+'/active',{method:'PUT',body:{actif}});toast(r.message)}catch(e){fail(e)}renderAccounts()}
+async function resetUserPassword(id){const pw=prompt('Nouveau mot de passe (8 caractères minimum) :');if(!pw)return;try{const r=await api('/users/'+id+'/password',{method:'PUT',body:{password:pw}});toast(r.message)}catch(e){fail(e)}}
+document.getElementById('user-form').addEventListener('submit',async e=>{
+ e.preventDefault();const form=e.target,v=id=>document.getElementById(id).value.trim();
+ try{const r=await api('/auth/register',{method:'POST',body:{prenom:v('uf-prenom'),nom:v('uf-nom'),email:v('uf-email'),role:document.getElementById('uf-role').value,password:document.getElementById('uf-password').value}});form.reset();toast(r.message);renderAccounts()}catch(err){fail(err)}});
+
+// ----- Démarrage : reprise de la session ou écran de connexion -----
+(async()=>{const s=loadSession();
+ if(!s||!s.token){document.body.classList.remove('booting');return}
+ token=s.token;me=s.user;
+ try{const d=await api('/auth/me');me={...me,...d.user}}catch(e){if(e.status===401)return}
+ await enterApp()})();
+window.addEventListener('online',()=>{if(token)refresh().then(rerender).catch(()=>{})});
+window.addEventListener('offline',()=>setOnline(false));
+setInterval(()=>{if(token&&!document.hidden&&serverOnline)refresh().then(ok=>ok&&rerender()).catch(()=>{})},30000);
+
+// ===== Espaces par rôle (document « Répartition des rôles et responsabilités ») =====
+const NAV_BY_ROLE={
+ AD:['dashboard','roles','history'],
+ EX:['dashboard','missions','trips','documents','create','offline'],
+ MS:['dashboard','missions','trips','validations','documents'],
+ CF:['dashboard','missions','documents','history'],
+ DG:['dashboard','missions','history']
+};
+const NAV_LABELS={
+ AD:{roles:'Utilisateurs & rôles',history:'Journal d’activité'},
+ CF:{missions:'Dossiers à vérifier',documents:'Bons de livraison',history:'Historique'},
+ DG:{history:'Historique'}
+};
+const CAN={createMission:['EX'],addUpdate:['EX'],updateTrip:['EX'],addBL:['EX'],editMission:['EX'],validateGap:['MS'],accountingOpinion:['CF'],close:['MS']};
+const GREETING={AD:['Espace administration · Vue générale','Bonjour, administrateur !','Voici l’état de l’application et des accès.'],
+ EX:['Espace opérations · Vue générale','Bonjour, équipe opérations !','Voici la situation des missions et des voyages à suivre aujourd’hui.'],
+ MS:['Espace supervision · Vue générale','Bonjour, Manager !','Voici les missions à superviser et les écarts à examiner.'],
+ CF:['Espace comptabilité · Vue générale','Bonjour, Comptabilité !','Voici les dossiers à vérifier avant leur clôture.'],
+ DG:['Espace direction · Vue générale','Bonjour, Direction !','Voici la vue d’ensemble de l’activité.']};
+function can(a){return !!me&&(CAN[a]||[]).includes(me.role)}
+function pageAllowed(p){if(!me)return false;if(p==='detail'||p==='roles')return true;return (NAV_BY_ROLE[me.role]||[]).includes(p)}
+function navLabel(p){return me&&NAV_LABELS[me.role]&&NAV_LABELS[me.role][p]}
+function applyRoleUI(){
+ if(!me)return;const allowed=NAV_BY_ROLE[me.role]||[];
+ document.querySelectorAll('.nav button').forEach(b=>{const p=b.dataset.page;b.style.display=allowed.includes(p)?'':'none';const l=navLabel(p);if(l){const n=[...b.childNodes].reverse().find(x=>x.nodeType===3);if(n)n.textContent=l}});
+ document.querySelectorAll('[onclick*="showPage("]').forEach(el=>{if(el.closest('.nav'))return;const m=/showPage\('(\w+)'\)/.exec(el.getAttribute('onclick'));if(m&&m[1]!=='dashboard')el.style.display=pageAllowed(m[1])&&(m[1]!=='create'||can('createMission'))&&(m[1]!=='offline'||can('addUpdate'))?'':'none'});
+ const g=GREETING[me.role];const dh=document.querySelector('#page-dashboard .dashboard-heading');
+ if(dh){dh.querySelector('.eyebrow').textContent=g[0];dh.querySelector('h1').textContent=g[1];dh.querySelector('p').textContent=g[2]}
+ const tp=document.getElementById('trip-form');if(tp)tp.closest('.panel').style.display=can('updateTrip')?'':'none';
+ const mt=document.getElementById('missions-title');if(mt)mt.textContent=me.role==='CF'?'Dossiers à vérifier':'Liste des missions';
+ const isAD=me.role==='AD',pr=document.getElementById('page-roles');
+ pr.querySelector('.banner').style.display=isAD?'':'none';pr.querySelector('.role-grid').style.display=isAD?'':'none';
+ document.getElementById('roles-eyebrow').textContent=isAD?'Administration':'Mon espace';
+ document.getElementById('roles-title').textContent=isAD?'Utilisateurs & rôles':'Mon compte';
+ document.getElementById('roles-sub').textContent=isAD?'Créer les comptes, attribuer les rôles et gérer les accès à l’application.':'Consulter vos informations et changer votre mot de passe.';
+ document.getElementById('account-link').style.display=isAD?'none':'';
+ const hs={AD:['Administration','Journal d’activité','Actions enregistrées dans l’application, par toutes les personnes.'],CF:['Comptabilité','Historique','Vos actions sur les dossiers.'],DG:['Direction','Historique','Historique de l’activité de l’entreprise.']}[me.role];
+ if(hs){document.getElementById('history-eyebrow').textContent=hs[0];document.getElementById('history-title').textContent=hs[1];document.getElementById('history-sub').textContent=hs[2]}
+}
+async function renderHistory(){
+ let d;try{d=await api('/audit?limit=200')}catch(e){fail(e);return}
+ document.getElementById('history-count').textContent=d.audit.length+' action(s)';
+ document.getElementById('no-history').hidden=!!d.audit.length;
+ document.getElementById('history-table').innerHTML=d.audit.map(e=>`<tr style="cursor:default"><td>${esc(fmtTime(e.at))}</td><td><div class="main-text">${esc(e.user)}</div></td><td>${esc(ROLE_FULL[e.role]||e.role)}</td><td>${esc(e.label)}</td></tr>`).join('')}
+async function validateGap(id){if(!can('validateGap')){toast('Action réservée au Manager Solutions Logistiques.');return}const c=prompt('Commentaire / justification (facultatif) :','');if(c===null)return;await act(()=>api('/trips/'+id+'/validate',{method:'PUT',body:{comment:c.trim()}}))}
+async function rejectGap(id){if(!can('validateGap')){toast('Action réservée au Manager Solutions Logistiques.');return}const c=prompt('Justification du refus (obligatoire) :','');if(c===null)return;if(!c.trim()){toast('Une justification est obligatoire pour refuser un écart.');return}await act(()=>api('/trips/'+id+'/reject',{method:'PUT',body:{comment:c.trim()}}))}
+
+</script>
+</body>
+</html>
