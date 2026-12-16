@@ -1,0 +1,11 @@
+{
+  "name": "forus-transport",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FORUS GROUP — application de suivi des opérations de transport",
+  "scripts": {
+    "install:all": "npm --prefix backend install",
+    "start": "npm --prefix backend start",
+    "test": "npm --prefix backend test"
+  }
+}
