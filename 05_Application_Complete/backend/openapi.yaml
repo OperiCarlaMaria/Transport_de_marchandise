@@ -1,0 +1,639 @@
+openapi: 3.0.3
+info:
+  title: API FORUS GROUP — Suivi des opérations de transport
+  version: 1.0.0
+  description: |
+    API de l'application de suivi des missions, voyages, écarts et documents.
+    Toutes les routes (sauf login) demandent un jeton : `Authorization: Bearer <token>`.
+
+    Rôles : AD (administrateur), EX (exploitation), MS (manager solutions logistiques),
+    CF (comptabilité & finance), DG (direction générale).
+servers:
+  - url: /api
+tags:
+  - name: Auth
+  - name: Utilisateurs
+  - name: Missions
+  - name: Voyages
+  - name: Documents
+  - name: Divers
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Message:
+      type: object
+      properties:
+        message:
+          type: string
+    Update:
+      type: object
+      properties:
+        status:
+          type: string
+        time:
+          type: string
+        qty:
+          type: number
+        note:
+          type: string
+        photo:
+          type: string
+          description: Chemin /uploads/... de la photo
+        offline:
+          type: boolean
+    Mission:
+      type: object
+      properties:
+        id:
+          type: string
+          example: MIS-001
+        client:
+          type: string
+        destination:
+          type: string
+        date:
+          type: string
+          example: '2026-12-20'
+        qty:
+          type: number
+        unit:
+          type: string
+          enum: [tonnes, palettes, colis, unités, autre]
+        trips:
+          type: integer
+        status:
+          type: string
+          enum: [À planifier, En cours, À vérifier, Clôturée]
+        bl:
+          type: boolean
+        delivered:
+          type: number
+        responsible:
+          type: string
+        reference:
+          type: string
+        notes:
+          type: string
+        accountingApproved:
+          type: boolean
+        dateCloture:
+          type: string
+          nullable: true
+        updates:
+          type: array
+          items:
+            $ref: '#/components/schemas/Update'
+    Trip:
+      type: object
+      properties:
+        id:
+          type: string
+          example: TR-001
+        missionId:
+          type: string
+        driver:
+          type: string
+        truck:
+          type: string
+        planned:
+          type: number
+        loaded:
+          type: number
+        delivered:
+          type: number
+        status:
+          type: string
+          enum: [À planifier, Chargement en cours, En route, Livré, Incident / à vérifier, À vérifier]
+        ecartValide:
+          type: boolean
+        note:
+          type: string
+  responses:
+    Erreur:
+      description: Erreur (message en français)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Message'
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      tags: [Divers]
+      summary: État du serveur
+      security: []
+      responses:
+        '200':
+          description: Serveur en marche
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Connexion par email et mot de passe
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  example: admin@forus.ci
+                password:
+                  type: string
+                  example: admin123
+      responses:
+        '200':
+          description: Jeton et utilisateur
+        '401':
+          $ref: '#/components/responses/Erreur'
+  /auth/password:
+    put:
+      tags: [Auth]
+      summary: Changer son propre mot de passe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [current, password]
+              properties:
+                current:
+                  type: string
+                password:
+                  type: string
+                  description: 8 caractères minimum
+      responses:
+        '200':
+          description: Mot de passe modifié
+        '400':
+          $ref: '#/components/responses/Erreur'
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Utilisateur connecté
+      responses:
+        '200':
+          description: Utilisateur
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Créer un compte (AD)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+                nom:
+                  type: string
+                prenom:
+                  type: string
+                role:
+                  type: string
+                  enum: [AD, EX, MS, CF, DG]
+      responses:
+        '201':
+          description: Compte créé
+        '409':
+          $ref: '#/components/responses/Erreur'
+  /roles:
+    get:
+      tags: [Utilisateurs]
+      summary: Liste des rôles
+      responses:
+        '200':
+          description: Rôles
+  /users:
+    get:
+      tags: [Utilisateurs]
+      summary: Liste des comptes (AD)
+      responses:
+        '200':
+          description: Comptes (sans mot de passe)
+  /users/{id}/role:
+    put:
+      tags: [Utilisateurs]
+      summary: Changer le rôle d'un compte (AD)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [role]
+              properties:
+                role:
+                  type: string
+      responses:
+        '200':
+          description: Rôle mis à jour
+  /users/{id}/password:
+    put:
+      tags: [Utilisateurs]
+      summary: Réinitialiser le mot de passe d'un compte (AD)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [password]
+              properties:
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Mot de passe réinitialisé
+  /users/{id}/active:
+    put:
+      tags: [Utilisateurs]
+      summary: Activer ou désactiver un compte (AD)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                actif:
+                  type: boolean
+      responses:
+        '200':
+          description: Compte mis à jour
+  /load:
+    get:
+      tags: [Divers]
+      summary: Toutes les données utiles au front (missions, voyages, documents, alertes)
+      responses:
+        '200':
+          description: Données
+  /alerts:
+    get:
+      tags: [Divers]
+      summary: Points à surveiller (calculés)
+      responses:
+        '200':
+          description: Alertes
+  /missions:
+    get:
+      tags: [Missions]
+      summary: Liste des missions
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+        - in: query
+          name: status
+          schema:
+            type: string
+        - in: query
+          name: bl
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Missions
+    post:
+      tags: [Missions]
+      summary: Créer une mission et ses voyages (EX)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [client, destination, date, qty, unit]
+              properties:
+                client:
+                  type: string
+                destination:
+                  type: string
+                date:
+                  type: string
+                  example: '2026-12-20'
+                qty:
+                  type: number
+                unit:
+                  type: string
+                  enum: [tonnes, palettes, colis, unités, autre]
+                trips:
+                  type: integer
+                  default: 1
+                responsible:
+                  type: string
+                reference:
+                  type: string
+                notes:
+                  type: string
+      responses:
+        '201':
+          description: Mission créée
+        '400':
+          $ref: '#/components/responses/Erreur'
+        '403':
+          $ref: '#/components/responses/Erreur'
+  /missions/{id}:
+    get:
+      tags: [Missions]
+      summary: Détail d'une mission (voyages et documents inclus)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Mission
+        '404':
+          $ref: '#/components/responses/Erreur'
+    put:
+      tags: [Missions]
+      summary: Modifier statut, responsable ou notes (EX)
+      description: Passer au statut « Clôturée » applique les mêmes contrôles que la clôture normale.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                responsible:
+                  type: string
+                notes:
+                  type: string
+      responses:
+        '200':
+          description: Mission mise à jour
+  /missions/{id}/accounting-opinion:
+    put:
+      tags: [Missions]
+      summary: Enregistrer l'avis de la comptabilité (CF)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Avis enregistré
+  /missions/{id}/close:
+    put:
+      tags: [Missions]
+      summary: Clôturer une mission (MS)
+      description: Exige le BL reçu, tous les écarts validés et l'avis comptable.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Mission clôturée
+        '400':
+          $ref: '#/components/responses/Erreur'
+  /missions/{id}/updates:
+    post:
+      tags: [Missions]
+      summary: Saisie terrain / synchronisation hors connexion (EX)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status, time, qty]
+              properties:
+                status:
+                  type: string
+                  enum: [À planifier, Chargement en cours, En route, Livré, Incident / à vérifier]
+                time:
+                  type: string
+                  example: '2026-12-15T10:30'
+                qty:
+                  type: number
+                note:
+                  type: string
+                photo:
+                  type: string
+                  description: Image en data URL base64 (2 Mo maximum)
+                offline:
+                  type: boolean
+      responses:
+        '201':
+          description: Mise à jour enregistrée
+        '409':
+          $ref: '#/components/responses/Erreur'
+  /trips:
+    get:
+      tags: [Voyages]
+      summary: Liste des voyages
+      parameters:
+        - in: query
+          name: missionId
+          schema:
+            type: string
+        - in: query
+          name: status
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Voyages
+  /trips/{id}:
+    get:
+      tags: [Voyages]
+      summary: Détail d'un voyage
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Voyage
+    put:
+      tags: [Voyages]
+      summary: Mettre à jour un voyage (EX)
+      description: Recalcule l'écart ; un écart rouvre sa validation et passe le voyage à « À vérifier ».
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                loaded:
+                  type: number
+                delivered:
+                  type: number
+                note:
+                  type: string
+                driver:
+                  type: string
+                truck:
+                  type: string
+      responses:
+        '200':
+          description: Voyage mis à jour
+  /trips/{id}/validate:
+    put:
+      tags: [Voyages]
+      summary: Valider l'écart d'un voyage (MS)
+      description: Commentaire facultatif. Impossible si la même personne a saisi l'écart (séparation des tâches).
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                comment:
+                  type: string
+      responses:
+        '200':
+          description: Écart validé
+        '403':
+          $ref: '#/components/responses/Erreur'
+  /trips/{id}/reject:
+    put:
+      tags: [Voyages]
+      summary: Refuser l'écart d'un voyage avec justification (MS)
+      description: Demande une correction à l'Exploitation ; la justification est obligatoire.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [comment]
+              properties:
+                comment:
+                  type: string
+      responses:
+        '200':
+          description: Écart refusé
+        '400':
+          $ref: '#/components/responses/Erreur'
+  /audit:
+    get:
+      tags: [Divers]
+      summary: Journal d'activité
+      description: AD, MS et DG voient toute l'activité ; EX et CF voient leurs propres actions.
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 200
+      responses:
+        '200':
+          description: Entrées du journal (les plus récentes en premier)
+  /documents:
+    get:
+      tags: [Documents]
+      summary: Tous les documents
+      responses:
+        '200':
+          description: Documents
+    post:
+      tags: [Documents]
+      summary: Déclarer un document reçu, par exemple le BL (EX)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [missionId]
+              properties:
+                missionId:
+                  type: string
+                type:
+                  type: string
+                  default: BL
+                fileName:
+                  type: string
+      responses:
+        '201':
+          description: Document enregistré
+  /documents/mission/{missionId}:
+    get:
+      tags: [Documents]
+      summary: Documents d'une mission
+      parameters:
+        - in: path
+          name: missionId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Documents
